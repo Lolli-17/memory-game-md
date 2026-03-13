@@ -1,0 +1,7 @@
+POST http://localhost/api/create-room
+Content-Type: application/json
+
+###
+
+GET http://localhost/api/room-list
+Content-Type: application/json

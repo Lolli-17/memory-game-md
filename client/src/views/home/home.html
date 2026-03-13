@@ -1,0 +1,13 @@
+<div class="p-2"> 
+	{{#roomList}}
+		<div class="border mb-3 p-2 round-3 w-50 roomBtn" data-guid="{{guid}}">
+			<span class="fw-bold">{{ name }}</span>
+			<br>
+			Ci sono {{ playerCount }} giocatori su {{ playerLimit }}
+		</div>
+	{{/roomList}}
+
+	<br>
+
+	<button id="createRoomBtn">Crea nuova stanza di gioco</button>
+</div>

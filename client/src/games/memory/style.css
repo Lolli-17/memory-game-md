@@ -1,0 +1,60 @@
+.memory-card {
+	aspect-ratio: 1;
+	border: 1px solid blue;
+	border-radius: .5em;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	transition: all .5s ease-in-out;
+}
+
+.memory-card:hover {
+	transform: scale(1.1);
+	transition: all .05s;
+}
+
+.memory-card .back, .memory-card .front {
+	backface-visibility: hidden;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	border-radius: .5em;
+	bottom: 0;
+	left: 0;
+	position: absolute;
+	pointer-events: none;
+	right: 0;
+	top: 0;
+}
+
+.memory-card .back {
+	background-color: rgb(189, 255, 255);
+	background-image: url(https://picsum.photos/200/200);
+}
+
+.memory-card .front {
+	background-color: rgb(255, 189, 189);
+	background-image: url(https://picsum.photos/200/200);
+	transform: rotateY(180deg);
+}
+
+.memory-card.flipped {
+	transform: scale(1.1);
+	transform: rotateY(180deg);
+	transition-duration: .75s;
+}
+
+
+#gameBoard {
+	display: grid;
+	gap: .5em;
+	grid-template-columns: repeat(4, 1fr);
+	height: 60vh;
+	perspective: 700px;
+	transform-style: preserve-3d;
+	width: 60vh;
+}
+
+#gameBoard:has(.memory-card.animating) * {
+	pointer-events: none;
+}
